@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/altioraen_frontend"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-y-patch:
+        update-types: ["minor", "patch"]

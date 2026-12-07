@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_URL } from "../../../config/api";
 import { useState } from "react";
 import { Button, FormControl, FormGroup, FormLabel, Modal } from "react-bootstrap";
 import { toast } from "react-toastify";
@@ -12,7 +13,7 @@ const Form = ({ openModal, closeModal, clientForm, getClients }) => {
     }
 
     const onSave = () => {
-        axios.post(`http://localhost:8080/api/clients/save`, client)
+        axios.post(`${API_URL}/api/clients/save`, client)
             .then(function (response) {
                 let responseApi = response.data;
                 if (responseApi.code === 200) {
@@ -33,7 +34,7 @@ const Form = ({ openModal, closeModal, clientForm, getClients }) => {
 
     
     const onUpdate = () => {
-        axios.put(`http://localhost:8080/api/clients/update`, client)
+        axios.put(`${API_URL}/api/clients/update`, client)
             .then(function (response) {
                 let responseApi = response.data;
                 if (responseApi.code === 200) {

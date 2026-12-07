@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
 import { Button, Spinner, Table } from "react-bootstrap";
@@ -18,7 +19,7 @@ const Order = () => {
 
     function getOrdersByClient() {
         setOrdersData({ ...ordersData, loading: true });
-        axios.get(`http://localhost:8080/api/orders/${client?.id}/getOrderListByClientId`)
+        axios.get(`${API_URL}/api/orders/${client?.id}/getOrderListByClientId`)
             .then(function (response) {
                 let responseApi = response.data;
                 if (responseApi.code === 200) {

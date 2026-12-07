@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_URL } from "../../../config/api";
 import moment from "moment";
 import { useState } from "react";
 import { Button, FormControl, FormGroup, FormLabel, Modal, Table } from "react-bootstrap";
@@ -45,7 +46,7 @@ const Form = ({ openModal, closeModal, orderForm }) => {
 
     const onSave = () => {
         order.date = moment(order.date);
-        axios.post(`http://localhost:8080/api/orders/save`, order)
+        axios.post(`${API_URL}/api/orders/save`, order)
             .then(function (response) {
                 let responseApi = response.data;
                 if (responseApi.code === 200) {
