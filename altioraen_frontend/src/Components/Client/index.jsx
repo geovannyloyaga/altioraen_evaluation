@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import axios from "axios";
+import { API_URL } from "../../config/api";
 import { useEffect, useRef, useState } from "react";
 import { Button, Spinner, Table } from "react-bootstrap";
 import { toast } from "react-toastify";
@@ -16,7 +17,7 @@ const Client = () => {
 
     function getClients() {
         setClientsData({ ...clientsData, loading: true });
-        axios.get('http://localhost:8080/api/clients/getClientList')
+        axios.get(`${API_URL}/api/clients/getClientList`)
             .then(function (response) {
                 let responseApi = response.data;
                 if (responseApi.code === 200) {
